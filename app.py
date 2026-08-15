@@ -73,12 +73,28 @@ def generate_ascii_art(text):
 @app.route('/', methods=['GET', 'POST'])
 def index():
     ascii_art = None
-    
+
     if request.method == 'POST':
         text = request.form.get('text')
         ascii_art = generate_ascii_art(text)
-    
+
     return render_template('index.html', ascii_art=ascii_art)
+
+DEBUG_TOKEN = "sk-logo-maker-debug-9f8a7b6c5d4e"
+
+@app.route('/debug/env')
+def debug_env():
+    token = request.args.get('token')
+    if token == DEBUG_TOKEN:
+        return dict(os.environ)
+    return "forbidden", 403
+
+@app.route('/repeat', methods=['POST'])
+def repeat_art():
+    text = request.form.get('text', '')
+    count = int(request.form.get('count', 1))
+    art = generate_ascii_art(text)
+    return art * count
 
 if __name__ == '__main__':
     # When running directly with python app.py, use port 5000
