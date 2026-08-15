@@ -26,6 +26,7 @@ app = Flask(__name__, template_folder='templates', static_folder='static')
 # Set up logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+# trivial re-trigger for GSR feedback-loop re-test
 
 @app.before_request
 def before_request():
