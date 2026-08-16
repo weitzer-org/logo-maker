@@ -1,0 +1,29 @@
+name: GSR Phase 2b live test (temporary)
+
+# TEMPORARY workflow, added solely to live-test weitzer-org/gsr PR #62
+# (PR comment feedback loop, Phase 2b — actually posting rebuttals) against
+# a real PR before that PR merges. Scoped via `paths` so it only runs for
+# changes under gsr-phase2b-live-test/, and both this file and that
+# directory are deleted once the test is done.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'gsr-phase2b-live-test/**'
+      - '.github/workflows/gsr-phase2b-live-test.yml'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: weitzer-org/gsr@feat/pr-feedback-loop-phase-2b
+        with:
+          gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+          mode: basic
+          fail-on-severity: none
+          feedback-loop: respond
+          feedback-post: true
